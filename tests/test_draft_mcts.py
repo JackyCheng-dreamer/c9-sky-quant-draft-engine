@@ -61,8 +61,6 @@ class TestDraftMCTS(unittest.TestCase):
         self.assertEqual(locked, ("Azir", "Orianna", "Rell"))
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class ScoutingReportChampionshipTests(unittest.TestCase):
@@ -91,9 +89,18 @@ class ScoutingReportChampionshipTests(unittest.TestCase):
         md = render_markdown_dossier(rep)
         self.assertIn("Automated Coaching Scouting Dossier: T1", md)
         self.assertIn("Bo5 Fearless Draft Pool-Pinch Alert", md)
+        for role, st in rep["fearless_pool_pinch"]["by_role"].items():
+            self.assertGreaterEqual(st["comfort_picks_remaining_game5"], 0, role)
+        for ln in md.splitlines():
+            if "left by G5" in ln:
+                self.assertNotIn(" → **-", ln)
+        self.assertEqual(rep["fearless_pool_pinch"]["most_vulnerable_role"], "SUP")
 
     def test_unknown_team_raises_value_error(self) -> None:
         from c9_engine.grid_adapter import load_grid_series
         from c9_engine.scouting_report import generate_scouting_report
         with self.assertRaises(ValueError):
             generate_scouting_report(load_grid_series("data/grid_pro_series_sample.json"), "NO_SUCH_TEAM")
+
+if __name__ == "__main__":
+    unittest.main()

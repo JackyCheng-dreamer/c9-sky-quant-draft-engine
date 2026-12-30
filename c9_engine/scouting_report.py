@@ -25,17 +25,20 @@ def simulate_fearless_pool_pinch(
     worst_remaining = 999
     for role in VALID_ROLES:
         unique_comfort = len(role_pools.get(role, []))
-        # Each game locks opponent+self picks in that role (~1.6 picks/game assuming some flex/overlap)
-        locked_est = max(0, games_in_series - 1) * 2
-        rem = unique_comfort - locked_est
+        # Entering Game 5 of a Bo5 Fearless series: 4 prior games + 1 target ban per role
+        needed = max(0, games_in_series - 1) + max(0, bans_per_role_per_game)
+        raw_margin = unique_comfort - needed
+        rem = max(0, raw_margin)
+        deficit = max(0, -raw_margin)
         pinch[role] = {
             "observed_comfort_picks": unique_comfort,
-            "projected_locked_before_game5": locked_est,
+            "comfort_needed_for_game5": needed,
             "comfort_picks_remaining_game5": rem,
-            "pinch_risk": "HIGH" if rem <= 0 else ("MEDIUM" if rem <= 1 else "LOW"),
+            "deficit_by_game5": deficit,
+            "pinch_risk": "HIGH" if deficit >= 1 else ("MEDIUM" if rem <= 1 else "LOW"),
         }
-        if rem < worst_remaining:
-            worst_remaining = rem
+        if raw_margin < worst_remaining:
+            worst_remaining = raw_margin
             worst_role = role
     return {"series_format": f"Bo{games_in_series} Fearless", "most_vulnerable_role": worst_role, "by_role": pinch}
 
@@ -211,7 +214,10 @@ def render_markdown_dossier(report: Dict[str, Any]) -> str:
         lines.append(f"| {i} | **{b['champion']}** | `{b['primary_role']}` | {b['games']} | {b['eb_shrunk_wr']*100:.1f}% | {b['times_banned_against']} | `{b['threat_score']}` |")
     lines.extend(["", "## 3. Bo5 Fearless Draft Pool-Pinch Alert", f"- **Most Vulnerable Role by Game 5:** **`{report['fearless_pool_pinch']['most_vulnerable_role']}`**", ""])
     for role, st in report["fearless_pool_pinch"]["by_role"].items():
-        lines.append(f"- `{role}` ({report['roster'][role]}): {st['observed_comfort_picks']} comfort picks → **{st['comfort_picks_remaining_game5']} left by G5** (`{st['pinch_risk']}`)")
+        if st["deficit_by_game5"] > 0:
+            lines.append(f"- `{role}` ({report['roster'][role]}): {st['observed_comfort_picks']} comfort picks → **0 left by G5 (deficit {st['deficit_by_game5']})** (`{st['pinch_risk']}`)")
+        else:
+            lines.append(f"- `{role}` ({report['roster'][role]}): {st['observed_comfort_picks']} comfort picks → **{st['comfort_picks_remaining_game5']} left by G5** (`{st['pinch_risk']}`)")
     return "\n".join(lines) + "\n"
 
 

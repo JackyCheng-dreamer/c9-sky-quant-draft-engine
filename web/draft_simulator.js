@@ -61,8 +61,8 @@
       return { name, role:s.r, g:s.g, e, resp, score:+((e-0.5)*100 + s.g*4.5 + resp*6).toFixed(2) };
     }).sort((a,b) => b.score - a.score).slice(0, 6);
     const pinch = ROLES.map(r => {
-      const cnt = Object.keys(rPools[r]).length, rem = cnt - 8;
-      return { r, cnt, rem, risk: rem <= 0 ? "HIGH" : (rem <= 1 ? "MEDIUM" : "LOW") };
+      const cnt = Object.keys(rPools[r]).length, needed = 5, raw = cnt - needed, rem = Math.max(0, raw), deficit = Math.max(0, -raw);
+      return { r, cnt, needed, rem, deficit, risk: deficit >= 1 ? "HIGH" : (rem <= 1 ? "MEDIUM" : "LOW") };
     });
     const pairs = [...Object.entries(jm).map(([k,v]) => ({ t:"JNG+MID", k, ...v })), ...Object.entries(bs).map(([k,v]) => ({ t:"BOT+SUP", k, ...v }))]
       .sort((a,b) => b.g - a.g || b.w - a.w).slice(0, 4);
@@ -101,7 +101,8 @@
     const pl = el("pinch-list"); pl.replaceChildren();
     r.pinch.forEach(p => {
       const row = mk("div", "row");
-      row.append(mk("span", "", p.r + " — " + p.cnt + " comfort picks → " + p.rem + " left by G5"));
+      const status = p.deficit > 0 ? ("0 left by G5 (deficit " + p.deficit + ")") : (p.rem + " left by G5");
+      row.append(mk("span", "", p.r + " — " + p.cnt + " comfort picks → " + status));
       row.append(mk("span", "pill " + (p.risk === "HIGH" ? "high" : (p.risk === "MEDIUM" ? "med" : "low")), p.risk));
       pl.append(row);
     });
@@ -109,7 +110,7 @@
     currentMd = "# Coaching Scouting Dossier: " + team + "\n" +
       "Matches: " + r.gp + " | WR: " + (r.wr*100).toFixed(1) + "% | Blue: " + r.bg + "G | Red: " + r.rg + "G | GD@14: " + Math.round(r.gd) + "g\n\n" +
       "## Priority Phase-1 Bans\n" + r.bans.map((b, i) => (i+1) + ". " + b.name + " (" + b.role + ") — Threat " + b.score + ", EB-WR " + (b.e*100).toFixed(1) + "%").join("\n") + "\n\n" +
-      "## Bo5 Fearless Game-5 Pool Pinch\n" + r.pinch.map(p => "- " + p.r + ": " + p.cnt + " picks -> " + p.rem + " left (" + p.risk + ")").join("\n") + "\n";
+      "## Bo5 Fearless Game-5 Pool Pinch\n" + r.pinch.map(p => "- " + p.r + ": " + p.cnt + " picks -> " + (p.deficit > 0 ? ("0 left by G5 (deficit " + p.deficit + ")") : (p.rem + " left by G5")) + " (" + p.risk + ")").join("\n") + "\n";
     el("md-preview").textContent = currentMd;
   }
 
