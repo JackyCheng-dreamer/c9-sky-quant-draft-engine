@@ -21,7 +21,7 @@
   let seriesData = DEFAULT_SERIES;
   let currentMd = "";
   let fearlessLocked = new Set();
-  let gameNum = 1, bluePicks = [], redPicks = [];
+  let gameNum = 1, bluePicks = [], redPicks = [], draftBans = new Set(), banMode = false;
 
   const el = id => document.getElementById(id);
   const mk = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
@@ -56,12 +56,15 @@
       if (roleMap.JNG && roleMap.MID) { const k = roleMap.JNG + " + " + roleMap.MID; jm[k] = jm[k] || { g:0, w:0 }; jm[k].g++; jm[k].w += won; }
       if (roleMap.BOT && roleMap.SUP) { const k = roleMap.BOT + " + " + roleMap.SUP; bs[k] = bs[k] || { g:0, w:0 }; bs[k].g++; bs[k].w += won; }
     });
-    const bans = Object.entries(ch).map(([name, s]) => {
+    const roleHints = Object.fromEntries(CHAMPS.map(c => [c.name, c.role]));
+    const allNames = new Set([...Object.keys(ch), ...Object.keys(banAg)]);
+    const bans = Array.from(allNames).map(name => {
+      const s = ch[name] || { g:0, w:0, r: roleHints[name] || "FLEX" };
       const e = ebWr(s.w, s.g), resp = banAg[name] || 0;
       return { name, role:s.r, g:s.g, e, resp, score:+((e-0.5)*100 + s.g*4.5 + resp*6).toFixed(2) };
-    }).sort((a,b) => b.score - a.score).slice(0, 6);
+    }).sort((a,b) => b.score - a.score || b.resp - a.resp || b.g - a.g).slice(0, 6);
     const pinch = ROLES.map(r => {
-      const cnt = Object.keys(rPools[r]).length, needed = 5, raw = cnt - needed, rem = Math.max(0, raw), deficit = Math.max(0, -raw);
+      const cnt = Object.keys(rPools[r]).length, needed = 6, raw = cnt - needed, rem = Math.max(0, raw), deficit = Math.max(0, -raw);
       return { r, cnt, needed, rem, deficit, risk: deficit >= 1 ? "HIGH" : (rem <= 1 ? "MEDIUM" : "LOW") };
     });
     const pairs = [...Object.entries(jm).map(([k,v]) => ({ t:"JNG+MID", k, ...v })), ...Object.entries(bs).map(([k,v]) => ({ t:"BOT+SUP", k, ...v }))]
@@ -133,10 +136,11 @@
     const curPickedNames = new Set([...bluePicks, ...redPicks].map(c => c.name));
     const pool = el("champ-pool"); pool.replaceChildren();
     CHAMPS.forEach(c => {
-      const locked = fearlessLocked.has(c.name), picked = curPickedNames.has(c.name);
-      const b = mk("button", "chip" + (locked ? " locked" : "") + (picked ? " picked" : ""), c.role + " · " + c.name);
-      b.disabled = locked || picked || !nextSide;
+      const locked = fearlessLocked.has(c.name), banned = draftBans.has(c.name), picked = curPickedNames.has(c.name);
+      const b = mk("button", "chip" + ((locked || banned) ? " locked" : "") + (picked ? " picked" : ""), (banned ? "[BAN] " : "") + c.role + " · " + c.name);
+      b.disabled = locked || picked || (banMode ? (!banned && draftBans.size >= 6) : (banned || !nextSide));
       b.addEventListener("click", () => {
+        if (banMode) { if (draftBans.has(c.name)) draftBans.delete(c.name); else if (draftBans.size < 6) draftBans.add(c.name); renderDraft(); return; }
         const target = nextSide === "B" ? bluePicks : redPicks;
         if (target.some(x => x.role === c.role)) return;
         target.push(c); renderDraft();
@@ -149,12 +153,12 @@
       const ally = nextSide === "B" ? bluePicks : redPicks;
       const filled = new Set(ally.map(x => x.role));
       const apCnt = ally.filter(x => x.dmg === "AP").length, adCnt = ally.filter(x => x.dmg === "AD").length;
-      const cands = CHAMPS.filter(c => !fearlessLocked.has(c.name) && !curPickedNames.has(c.name) && !filled.has(c.role)).map(c => {
+      const cands = CHAMPS.filter(c => !fearlessLocked.has(c.name) && !draftBans.has(c.name) && !curPickedNames.has(c.name) && !filled.has(c.role)).map(c => {
         let syn = 0;
         if (c.role === "JNG" && c.dmg === "TNK" && apCnt > 0) syn += 0.015;
         if (c.role === "MID" && c.dmg === "AP" && apCnt === 0) syn += 0.018;
         if (c.role === "BOT" && adCnt === 0) syn += 0.012;
-        const ev = Math.max(0, Math.min(1, c.base + syn));
+        const priorLog = Math.log(c.base / (1 - c.base)); const logit = priorLog + syn * 4.0; const ev = Math.max(0, Math.min(1, 1 / (1 + Math.exp(-logit))));
         return { ...c, ev, syn };
       }).sort((a,b) => b.ev - a.ev).slice(0, 5);
       cands.forEach((c, i) => {
@@ -202,7 +206,12 @@
     rd.onload = () => {
       try {
         const parsed = JSON.parse(rd.result);
-        if (parsed && Array.isArray(parsed.games) && parsed.games.length) { seriesData = parsed; populateTeams(); }
+        const valid = parsed && Array.isArray(parsed.games) && parsed.games.length > 0 && parsed.games.every(g =>
+          g && typeof g === "object" &&
+          g.blueTeam && typeof g.blueTeam.name === "string" && g.blueTeam.name && Array.isArray(g.blueTeam.picks) && Number.isFinite(+(g.blueTeam.goldDiff14 ?? 0)) &&
+          g.redTeam && typeof g.redTeam.name === "string" && g.redTeam.name && Array.isArray(g.redTeam.picks) && Number.isFinite(+(g.redTeam.goldDiff14 ?? 0))
+        );
+        if (valid) { seriesData = parsed; populateTeams(); } else { alert("Invalid GRID SeriesState schema: each game needs blueTeam/redTeam name, picks[], and finite goldDiff14."); }
       } catch (_) { alert("Invalid GRID JSON file."); }
     };
     rd.readAsText(f);
@@ -210,11 +219,12 @@
   el("btn-next-game").addEventListener("click", () => {
     if (gameNum >= 5) return;
     [...bluePicks, ...redPicks].forEach(c => fearlessLocked.add(c.name));
-    gameNum += 1; bluePicks = []; redPicks = []; renderDraft();
+    gameNum += 1; bluePicks = []; redPicks = []; draftBans = new Set(); banMode = false; renderDraft();
   });
   el("btn-reset-series").addEventListener("click", () => {
-    gameNum = 1; fearlessLocked = new Set(); bluePicks = []; redPicks = []; renderDraft();
+    gameNum = 1; fearlessLocked = new Set(); bluePicks = []; redPicks = []; draftBans = new Set(); banMode = false; renderDraft();
   });
+  const bm = el("btn-ban-mode"); if (bm) bm.addEventListener("click", () => { banMode = !banMode; bm.textContent = banMode ? "Ban Mode: ON (" + draftBans.size + "/6)" : "Toggle Ban Mode"; renderDraft(); });
   el("btn-macro").addEventListener("click", calcMacro);
 
   populateTeams(); renderDraft(); calcMacro();

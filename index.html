@@ -92,6 +92,7 @@
           <div style="font-size:12px;color:var(--muted);" id="turn-label">Exact Pro 1-2-2-2-2-1 Sequence · Click champions to lock into current pick slot</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="sec" id="btn-ban-mode">Toggle Ban Mode</button>
           <button class="act" id="btn-next-game">Commit Game &amp; Lock Fearless →</button>
           <button class="sec" id="btn-reset-series">Reset Bo5 Series</button>
         </div>
@@ -107,7 +108,7 @@
           <div class="pool-grid" id="champ-pool"></div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 8px;">Top-5 Empirical-Bayes Recommendations</h3>
+          <h3 style="margin:0 0 8px;">Top-5 Fast Log-Odds Recommendations (Browser Heuristic)</h3>
           <div id="rec-list"></div>
           <h3 style="margin:14px 0 6px;">Composition Win-Probability &amp; Balance</h3>
           <div id="draft-eval"></div>

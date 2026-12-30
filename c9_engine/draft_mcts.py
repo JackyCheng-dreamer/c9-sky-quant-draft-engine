@@ -8,6 +8,18 @@ from typing import Dict, List, Optional, Tuple
 
 
 # Centered around 0.50 with explicit sample sizes for Empirical-Bayes shrinkage
+
+ROLE_ALIASES: Dict[str, str] = {"JNG": "JGL", "BOT": "ADC"}
+CHAMP_ALIASES: Dict[str, str] = {"K'Sante": "KSante", "Kai'Sa": "Kaisa"}
+
+def normalize_role(role: str) -> str:
+    r = str(role or "").strip().upper()
+    return ROLE_ALIASES.get(r, r)
+
+def normalize_champ(name: str) -> str:
+    n = str(name or "").strip()
+    return CHAMP_ALIASES.get(n, n)
+
 DEFAULT_CHAMP_POOL: Dict[str, Dict[str, object]] = {
     "Azir": {"role": "MID", "base_wr": 0.508, "n_games": 320, "tags": ("poke", "scaling", "engage")},
     "Orianna": {"role": "MID", "base_wr": 0.500, "n_games": 280, "tags": ("scaling", "teamfight", "control")},

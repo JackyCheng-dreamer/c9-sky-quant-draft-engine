@@ -7,7 +7,20 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from .grid_adapter import VALID_ROLES, load_grid_series, validate_grid_series
+if __package__:
+    from .grid_adapter import VALID_ROLES, load_grid_series, validate_grid_series
+else:
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from c9_engine.grid_adapter import VALID_ROLES, load_grid_series, validate_grid_series
+
+ROLE_HINTS = {
+    "Rumble":"TOP","K'Sante":"TOP","Gnar":"TOP","Jax":"TOP","Renekton":"TOP","Aatrox":"TOP","Ambessa":"TOP",
+    "Vi":"JNG","Lee Sin":"JNG","Sejuani":"JNG","Xin Zhao":"JNG","Nidalee":"JNG","Viego":"JNG","Wukong":"JNG",
+    "Azir":"MID","Orianna":"MID","Ahri":"MID","Syndra":"MID","Sylas":"MID","Corki":"MID","Smolder":"MID","Taliyah":"MID",
+    "Varus":"BOT","Kai'Sa":"BOT","Ezreal":"BOT","Xayah":"BOT","Caitlyn":"BOT","Jhin":"BOT",
+    "Rell":"SUP","Nautilus":"SUP","Rakan":"SUP","Alistar":"SUP","Renata Glasc":"SUP","Bard":"SUP","Leona":"SUP","Poppy":"SUP",
+}
 
 
 def _shrunk_wr(wins: int, games: int, prior_games: float = 4.0, prior_wr: float = 0.50) -> float:
@@ -25,8 +38,8 @@ def simulate_fearless_pool_pinch(
     worst_remaining = 999
     for role in VALID_ROLES:
         unique_comfort = len(role_pools.get(role, []))
-        # Entering Game 5 of a Bo5 Fearless series: 4 prior games + 1 target ban per role
-        needed = max(0, games_in_series - 1) + max(0, bans_per_role_per_game)
+        # Single-team comfort picks needed to play all games_in_series games under target bans
+        needed = max(1, games_in_series) + max(0, bans_per_role_per_game)
         raw_margin = unique_comfort - needed
         rem = max(0, raw_margin)
         deficit = max(0, -raw_margin)
@@ -127,17 +140,18 @@ def generate_scouting_report(series_data: Dict[str, Any], target_team: str) -> D
 
     # Priority Target Bans: combine Empirical-Bayes shrunk WR, pick frequency, and opponent respect-bans
     target_bans: List[Dict[str, Any]] = []
-    for ch, st in champ_stats.items():
+    for ch in sorted(set(champ_stats.keys()) | set(banned_against.keys())):
+        st = champ_stats.get(ch, {"games": 0, "wins": 0, "roles": Counter()})
         eb_wr = _shrunk_wr(st["wins"], st["games"])
         respect = banned_against[ch]
         threat_score = round((eb_wr - 0.50) * 100.0 + st["games"] * 4.5 + respect * 6.0, 2)
-        top_role = st["roles"].most_common(1)[0][0] if st["roles"] else "FLEX"
+        top_role = st["roles"].most_common(1)[0][0] if st["roles"] else ROLE_HINTS.get(ch, "FLEX")
         target_bans.append({
             "champion": ch,
             "primary_role": top_role,
             "games": st["games"],
             "wins": st["wins"],
-            "raw_wr": round(st["wins"] / st["games"], 4),
+            "raw_wr": round(st["wins"] / st["games"], 4) if st["games"] else 0.0,
             "eb_shrunk_wr": eb_wr,
             "times_banned_against": respect,
             "threat_score": threat_score,

@@ -102,5 +102,21 @@ class ScoutingReportChampionshipTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_scouting_report(load_grid_series("data/grid_pro_series_sample.json"), "NO_SUCH_TEAM")
 
+    def test_permabanned_champ_included_and_deficit_exact(self) -> None:
+        from c9_engine.grid_adapter import load_grid_series
+        from c9_engine.scouting_report import generate_scouting_report
+        data = load_grid_series("data/grid_pro_series_sample.json")
+        rep = generate_scouting_report(data, "T1")
+        self.assertEqual(rep["fearless_pool_pinch"]["by_role"]["SUP"]["comfort_needed_for_game5"], 6)
+        self.assertEqual(rep["fearless_pool_pinch"]["by_role"]["SUP"]["deficit_by_game5"], 5)
+        rep_blg = generate_scouting_report(data, "BLG")
+        ban_names = {b["champion"] for b in rep_blg["priority_target_bans"]}
+        self.assertTrue("Xin Zhao" in ban_names or "Sylas" in ban_names, ban_names)
+
+    def test_scouting_script_direct_execution(self) -> None:
+        import subprocess, sys
+        out = subprocess.check_output([sys.executable, "c9_engine/scouting_report.py", "--team", "T1"], text=True)
+        self.assertIn("Automated Coaching Scouting Dossier: T1", out)
+
 if __name__ == "__main__":
     unittest.main()
