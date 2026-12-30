@@ -104,16 +104,25 @@ def generate_scouting_report(series_data: Dict[str, Any], target_team: str) -> D
         baron_sum += float(side.get("barons", 0.0))
         dur_sum += float(g.get("durationSec", 1800.0))
 
-        for bn in opp.get("bans", []):
+        for bn in (opp.get("bans") or []):
             banned_against[str(bn)] += 1
-        for bn in side.get("bans", []):
+        for bn in (side.get("bans") or []):
             own_bans[str(bn)] += 1
 
+        role_alias = {"JGL": "JNG", "ADC": "BOT"}
         by_role: Dict[str, str] = {}
-        for pk in side.get("picks", []):
-            role = str(pk.get("role", "")).upper()
-            champ = str(pk.get("champion", ""))
-            player = str(pk.get("player", ""))
+        for pk in (side.get("picks") or []):
+            if isinstance(pk, str):
+                role = ""
+                champ = pk.strip()
+                player = ""
+            elif isinstance(pk, dict):
+                raw_role = str(pk.get("role", "")).strip().upper()
+                role = role_alias.get(raw_role, raw_role)
+                champ = str(pk.get("champion", "")).strip()
+                player = str(pk.get("player", "")).strip()
+            else:
+                continue
             if not champ:
                 continue
             champ_stats[champ]["games"] += 1
@@ -138,13 +147,15 @@ def generate_scouting_report(series_data: Dict[str, Any], target_team: str) -> D
     if games_played == 0:
         raise ValueError(f"No matches found for team {target_team!r}")
 
-    # Priority Target Bans: combine Empirical-Bayes shrunk WR, pick frequency, and opponent respect-bans
+    # Priority Target Bans: rate-normalized across series length so rankings generalize to any N games
+    scale = 12.0 / max(1, games_played)
     target_bans: List[Dict[str, Any]] = []
     for ch in sorted(set(champ_stats.keys()) | set(banned_against.keys())):
         st = champ_stats.get(ch, {"games": 0, "wins": 0, "roles": Counter()})
         eb_wr = _shrunk_wr(st["wins"], st["games"])
         respect = banned_against[ch]
-        threat_score = round((eb_wr - 0.50) * 100.0 + st["games"] * 4.5 + respect * 6.0, 2)
+        wr_bonus = max(0.0, (eb_wr - 0.48) * 100.0) if (st["games"] > 0 or respect > 0) else 0.0
+        threat_score = round(wr_bonus + (st["games"] * scale) * 4.5 + (respect * scale) * 6.0, 2)
         top_role = st["roles"].most_common(1)[0][0] if st["roles"] else ROLE_HINTS.get(ch, "FLEX")
         target_bans.append({
             "champion": ch,
@@ -241,12 +252,17 @@ def main() -> None:
     ap.add_argument("--team", default="T1")
     ap.add_argument("--out-md", default="")
     args = ap.parse_args()
-    data = load_grid_series(args.input)
-    rep = generate_scouting_report(data, args.team)
-    md = render_markdown_dossier(rep)
-    if args.out_md:
-        Path(args.out_md).write_text(md, encoding="utf-8")
-    print(md)
+    import sys
+    try:
+        data = load_grid_series(args.input)
+        rep = generate_scouting_report(data, args.team)
+        md = render_markdown_dossier(rep)
+        if args.out_md:
+            Path(args.out_md).write_text(md, encoding="utf-8")
+        print(md)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,17 @@ import math
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
+if __package__:
+    from .draft_mcts import normalize_champ
+else:
+    from c9_engine.draft_mcts import normalize_champ
+
 VALID_ROLES = ("TOP", "JNG", "MID", "BOT", "SUP")
+
+
+def _check_finite_num(val: Any, label: str) -> None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
+        raise ValueError(f"{label} must be a finite non-bool number, got {val!r}")
 
 
 def load_grid_series(path: str | Path) -> Dict[str, Any]:
@@ -20,15 +30,18 @@ def validate_grid_series(data: Any) -> Dict[str, Any]:
     for idx, g in enumerate(data["games"]):
         if not isinstance(g, dict):
             raise ValueError(f"Game index {idx} must be an object")
+        if "durationSec" in g and g["durationSec"] is not None:
+            _check_finite_num(g["durationSec"], f"Game {idx} durationSec")
         for sk in ("blueTeam", "redTeam"):
             side = g.get(sk)
             if not isinstance(side, dict) or not side.get("name"):
                 raise ValueError(f"Game {idx} missing valid {sk}.name")
             if not isinstance(side.get("picks"), list):
                 raise ValueError(f"Game {idx} {sk}.picks must be a list")
-            gd = side.get("goldDiff14", 0)
-            if not isinstance(gd, (int, float)) or not math.isfinite(float(gd)):
-                raise ValueError(f"Game {idx} {sk}.goldDiff14 must be finite")
+            _check_finite_num(side.get("goldDiff14", 0), f"Game {idx} {sk}.goldDiff14")
+            for mk in ("dragons", "barons"):
+                if mk in side and side[mk] is not None:
+                    _check_finite_num(side[mk], f"Game {idx} {sk}.{mk}")
     return data
 
 
@@ -48,13 +61,14 @@ def extract_fearless_bans(series_games: List[Dict[str, Any]]) -> Tuple[str, ...]
             picks = game.get(side_key) or []
             if isinstance(picks, (list, tuple)):
                 for ch in picks:
-                    locked.add(str(ch["champion"] if isinstance(ch, dict) else ch))
+                    raw = str(ch["champion"] if isinstance(ch, dict) else ch)
+                    locked.add(normalize_champ(raw))
         for side_key in ("blueTeam", "redTeam"):
             side = game.get(side_key) or {}
             if isinstance(side, dict):
                 for ch in side.get("picks", []):
                     if isinstance(ch, dict) and ch.get("champion"):
-                        locked.add(str(ch["champion"]))
+                        locked.add(normalize_champ(str(ch["champion"])))
                     elif isinstance(ch, str):
-                        locked.add(ch)
+                        locked.add(normalize_champ(ch))
     return tuple(sorted(locked))

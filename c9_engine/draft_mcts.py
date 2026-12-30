@@ -24,9 +24,11 @@ DEFAULT_CHAMP_POOL: Dict[str, Dict[str, object]] = {
     "Azir": {"role": "MID", "base_wr": 0.508, "n_games": 320, "tags": ("poke", "scaling", "engage")},
     "Orianna": {"role": "MID", "base_wr": 0.500, "n_games": 280, "tags": ("scaling", "teamfight", "control")},
     "Ahri": {"role": "MID", "base_wr": 0.494, "n_games": 260, "tags": ("pick", "mobility")},
+    "Sylas": {"role": "MID", "base_wr": 0.499, "n_games": 215, "tags": ("skirmish", "dive")},
     "Sejuani": {"role": "JGL", "base_wr": 0.504, "n_games": 300, "tags": ("frontline", "engage", "cc")},
     "Vi": {"role": "JGL", "base_wr": 0.498, "n_games": 290, "tags": ("pick", "dive", "engage")},
     "Viego": {"role": "JGL", "base_wr": 0.495, "n_games": 240, "tags": ("skirmish", "reset")},
+    "Wukong": {"role": "JGL", "base_wr": 0.501, "n_games": 225, "tags": ("engage", "teamfight")},
     "Jinx": {"role": "ADC", "base_wr": 0.507, "n_games": 310, "tags": ("scaling", "teamfight")},
     "Kaisa": {"role": "ADC", "base_wr": 0.500, "n_games": 330, "tags": ("dive", "scaling")},
     "Varus": {"role": "ADC", "base_wr": 0.496, "n_games": 270, "tags": ("poke", "control")},
@@ -93,11 +95,21 @@ def _shrink(raw_log_odds: float, n_games: int, prior_strength: float = 100.0) ->
 
 
 def _lookup_pair(table: Dict[Tuple[str, str], Tuple[float, int]], a: str, b: str) -> Tuple[float, int]:
-    if (a, b) in table:
-        return table[(a, b)]
-    if (b, a) in table:
-        return table[(b, a)]
+    na, nb = normalize_champ(a), normalize_champ(b)
+    if (na, nb) in table:
+        return table[(na, nb)]
+    if (nb, na) in table:
+        return table[(nb, na)]
     return (0.0, 0)
+
+
+def _check_non_bool_int(val: object, name: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise ValueError(f"{name} must be a non-bool number, got {val!r}")
+    fv = float(val)
+    if not math.isfinite(fv):
+        raise ValueError(f"{name} must be finite, got {val!r}")
+    return int(fv)
 
 
 def empirical_bayes_win_prob(
@@ -110,30 +122,33 @@ def empirical_bayes_win_prob(
     ps = _check_finite(prior_strength, "prior_strength")
     if ps < 0.0:
         raise ValueError("prior_strength must be >= 0")
-    if len(set(blue_picks)) != len(blue_picks) or len(set(red_picks)) != len(red_picks):
+    bp = [normalize_champ(c) for c in blue_picks]
+    rp = [normalize_champ(c) for c in red_picks]
+    if len(set(bp)) != len(bp) or len(set(rp)) != len(rp):
         raise ValueError("Duplicate champion in team picks")
-    if set(blue_picks) & set(red_picks):
+    if set(bp) & set(rp):
         raise ValueError("Champion cannot be on both teams")
 
+    norm_pool = {normalize_champ(k): v for k, v in champ_pool.items()}
     score = 0.0
-    for c in blue_picks:
-        meta = champ_pool.get(c, {})
-        score += _shrink(_logit(float(meta.get("base_wr", 0.5))), int(meta.get("n_games", 100)), ps)
-    for c in red_picks:
-        meta = champ_pool.get(c, {})
-        score -= _shrink(_logit(float(meta.get("base_wr", 0.5))), int(meta.get("n_games", 100)), ps)
+    for c in bp:
+        meta = norm_pool.get(c, {})
+        score += _shrink(_logit(_check_finite(meta.get("base_wr", 0.5), "base_wr")), _check_non_bool_int(meta.get("n_games", 100), "n_games"), ps)
+    for c in rp:
+        meta = norm_pool.get(c, {})
+        score -= _shrink(_logit(_check_finite(meta.get("base_wr", 0.5), "base_wr")), _check_non_bool_int(meta.get("n_games", 100), "n_games"), ps)
 
-    for i in range(len(blue_picks)):
-        for j in range(i + 1, len(blue_picks)):
-            lo, n = _lookup_pair(SYNERGY_LOG_ODDS, blue_picks[i], blue_picks[j])
+    for i in range(len(bp)):
+        for j in range(i + 1, len(bp)):
+            lo, n = _lookup_pair(SYNERGY_LOG_ODDS, bp[i], bp[j])
             score += _shrink(lo, n, ps)
-    for i in range(len(red_picks)):
-        for j in range(i + 1, len(red_picks)):
-            lo, n = _lookup_pair(SYNERGY_LOG_ODDS, red_picks[i], red_picks[j])
+    for i in range(len(rp)):
+        for j in range(i + 1, len(rp)):
+            lo, n = _lookup_pair(SYNERGY_LOG_ODDS, rp[i], rp[j])
             score -= _shrink(lo, n, ps)
 
-    for b in blue_picks:
-        for r in red_picks:
+    for b in bp:
+        for r in rp:
             if (b, r) in COUNTER_LOG_ODDS:
                 lo, n = COUNTER_LOG_ODDS[(b, r)]
                 score += _shrink(lo, n, ps)
@@ -172,17 +187,22 @@ class DraftState:
         side_picks = self.blue_picks if self.side_to_pick == "BLUE" else self.red_picks
         if len(side_picks) >= 5:
             return []
-        used = set(self.blue_picks) | set(self.red_picks) | set(self.bans)
-        used_roles = {str(champ_pool[c]["role"]) for c in side_picks if c in champ_pool}
-        return [c for c, meta in champ_pool.items() if c not in used and str(meta["role"]) not in used_roles]
+        norm_pool = {normalize_champ(k): v for k, v in champ_pool.items()}
+        used = {normalize_champ(c) for c in (self.blue_picks + self.red_picks + self.bans)}
+        used_roles = {normalize_role(str(norm_pool[normalize_champ(c)]["role"])) for c in side_picks if normalize_champ(c) in norm_pool}
+        return [
+            c for c, meta in champ_pool.items()
+            if normalize_champ(c) not in used and normalize_role(str(meta["role"])) not in used_roles
+        ]
 
     def apply(self, champ: str) -> "DraftState":
+        nc = normalize_champ(champ)
         if self.side_to_pick == "BLUE":
-            nb = self.blue_picks + (champ,)
+            nb = self.blue_picks + (nc,)
             nr = self.red_picks
         elif self.side_to_pick == "RED":
             nb = self.blue_picks
-            nr = self.red_picks + (champ,)
+            nr = self.red_picks + (nc,)
         else:
             raise ValueError("Draft is already complete")
         return DraftState(nb, nr, self.bans, _next_side_snake(len(nb), len(nr)))
@@ -194,15 +214,20 @@ def recommend_pick_mcts(
     seed: int = 42,
     champ_pool: Dict[str, Dict[str, object]] = DEFAULT_CHAMP_POOL,
 ) -> List[Dict[str, object]]:
-    """Run deterministic seeded UCB1 snake-draft rollout search over legal role picks."""
+    """Run deterministic seeded 2-ply UCT snake-draft rollout search over legal role picks."""
     cands = state.available(champ_pool)
     if not cands:
         return []
     eff_iters = max(int(iterations), len(cands))
     rng = random.Random(seed)
-    visits: Dict[str, int] = {c: 0 for c in cands}
-    total_val: Dict[str, float] = {c: 0.0 for c in cands}
-    c_uct = 0.65
+    root_visits: Dict[str, int] = {c: 0 for c in cands}
+    root_val: Dict[str, float] = {c: 0.0 for c in cands}
+    child_stats: Dict[Tuple[str, str], List[float]] = {}
+    c_uct = 0.14
+
+    def _side_val(cur_state: DraftState, target_side: str) -> float:
+        wp_blue = empirical_bayes_win_prob(list(cur_state.blue_picks), list(cur_state.red_picks), champ_pool)
+        return wp_blue if target_side == "BLUE" else (1.0 - wp_blue)
 
     for t in range(1, eff_iters + 1):
         if t <= len(cands):
@@ -210,30 +235,60 @@ def recommend_pick_mcts(
         else:
             chosen = max(
                 cands,
-                key=lambda c: (total_val[c] / visits[c]) + c_uct * math.sqrt(math.log(t) / visits[c]),
+                key=lambda c: (root_val[c] / root_visits[c]) + c_uct * math.sqrt(math.log(t) / root_visits[c]),
             )
         cur = state.apply(chosen)
+        opp_pick = None
+        if cur.side_to_pick != "DONE":
+            ply2 = cur.available(champ_pool)
+            if ply2:
+                # 2-ply opponent/next-pick UCT selection (minimizes root value if opponent turn)
+                is_root_turn = (cur.side_to_pick == state.side_to_pick)
+                unvisited = [p for p in ply2 if (chosen, p) not in child_stats]
+                if unvisited:
+                    opp_pick = rng.choice(unvisited)
+                else:
+                    parent_n = max(1, root_visits[chosen])
+                    opp_pick = max(
+                        ply2,
+                        key=lambda p: (
+                            (child_stats[(chosen, p)][1] / child_stats[(chosen, p)][0])
+                            if is_root_turn
+                            else (1.0 - child_stats[(chosen, p)][1] / child_stats[(chosen, p)][0])
+                        ) + c_uct * math.sqrt(math.log(parent_n) / child_stats[(chosen, p)][0]),
+                    )
+                cur = cur.apply(opp_pick)
+        # Epsilon-greedy completion rollout to full 5v5
         while cur.side_to_pick != "DONE":
             opts = cur.available(champ_pool)
             if not opts:
                 break
-            cur = cur.apply(rng.choice(opts))
-        wp_blue = empirical_bayes_win_prob(list(cur.blue_picks), list(cur.red_picks), champ_pool)
-        val = wp_blue if state.side_to_pick == "BLUE" else (1.0 - wp_blue)
-        visits[chosen] += 1
-        total_val[chosen] += val
+            if rng.random() < 0.25:
+                nxt = rng.choice(opts)
+            else:
+                sample = opts if len(opts) <= 6 else rng.sample(opts, 6)
+                turn_side = cur.side_to_pick
+                nxt = max(sample, key=lambda o: _side_val(cur.apply(o), turn_side))
+            cur = cur.apply(nxt)
+        val = _side_val(cur, state.side_to_pick)
+        root_visits[chosen] += 1
+        root_val[chosen] += val
+        if opp_pick is not None:
+            st = child_stats.setdefault((chosen, opp_pick), [0.0, 0.0])
+            st[0] += 1.0
+            st[1] += val
 
     ranked = [
         {
             "champion": c,
             "role": champ_pool[c]["role"],
-            "expected_win_prob": round(total_val[c] / visits[c], 4),
-            "visits": visits[c],
+            "expected_win_prob": round(root_val[c] / root_visits[c], 4),
+            "visits": root_visits[c],
         }
         for c in cands
-        if visits[c] > 0
+        if root_visits[c] > 0
     ]
-    ranked.sort(key=lambda x: float(x["expected_win_prob"]), reverse=True)
+    ranked.sort(key=lambda x: (int(x["visits"]), float(x["expected_win_prob"])), reverse=True)
     return ranked
 
 

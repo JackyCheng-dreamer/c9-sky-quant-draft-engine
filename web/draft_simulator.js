@@ -10,6 +10,9 @@
     { name:"Lee Sin", role:"JNG", dmg:"AD", base:0.50 }, { name:"Nidalee", role:"JNG", dmg:"AP", base:0.53 },
     { name:"Azir", role:"MID", dmg:"AP", base:0.53 }, { name:"Orianna", role:"MID", dmg:"AP", base:0.51 },
     { name:"Ahri", role:"MID", dmg:"AP", base:0.52 }, { name:"Syndra", role:"MID", dmg:"AP", base:0.52 },
+    { name:"Sylas", role:"MID", dmg:"AP", base:0.51 }, { name:"Wukong", role:"JNG", dmg:"AD", base:0.51 },
+    { name:"Viego", role:"JNG", dmg:"AD", base:0.50 }, { name:"Jinx", role:"BOT", dmg:"AD", base:0.52 },
+    { name:"Lulu", role:"SUP", dmg:"AP", base:0.51 },
     { name:"Corki", role:"MID", dmg:"AD", base:0.51 }, { name:"Varus", role:"BOT", dmg:"AD", base:0.52 },
     { name:"Kai'Sa", role:"BOT", dmg:"MIX", base:0.52 }, { name:"Ezreal", role:"BOT", dmg:"AD", base:0.50 },
     { name:"Xayah", role:"BOT", dmg:"AD", base:0.51 }, { name:"Caitlyn", role:"BOT", dmg:"AD", base:0.51 },
@@ -49,7 +52,10 @@
       (opp.bans || []).forEach(b => banAg[b] = (banAg[b] || 0) + 1);
       const roleMap = {};
       (side.picks || []).forEach(pk => {
-        const c = pk.champion, r = (pk.role || "").toUpperCase();
+        const rawR = typeof pk === "string" ? "" : (pk.role || "").toUpperCase();
+        const r = rawR === "JGL" ? "JNG" : (rawR === "ADC" ? "BOT" : rawR);
+        const c = typeof pk === "string" ? pk : pk.champion;
+        if (!c) return;
         ch[c] = ch[c] || { g:0, w:0, r }; ch[c].g++; ch[c].w += won;
         if (rPools[r]) { rPools[r][c] = rPools[r][c] || { g:0, w:0 }; rPools[r][c].g++; rPools[r][c].w += won; roleMap[r] = c; }
       });
@@ -127,6 +133,14 @@
   function renderDraft() {
     const totalPicked = bluePicks.length + redPicks.length;
     const nextSide = totalPicked < 10 ? SNAKE[totalPicked] : null;
+    const bmBtn = el("btn-ban-mode");
+    if (bmBtn) {
+      bmBtn.textContent = banMode ? "Ban Mode: ON (" + draftBans.size + "/6)" : "Toggle Ban Mode";
+      bmBtn.setAttribute("aria-pressed", String(banMode));
+    }
+    const nextBtn = el("btn-next-game");
+    if (nextBtn) nextBtn.disabled = gameNum >= 5 || totalPicked === 0;
+    const activeRoles = new Set((nextSide === "B" ? bluePicks : (nextSide === "R" ? redPicks : [])).map(x => x.role));
     el("game-label").textContent = "Game " + gameNum + " of 5 (Bo5 Fearless Draft)";
     el("turn-label").textContent = nextSide ? ("Next Turn #" + (totalPicked+1) + "/10: " + (nextSide === "B" ? "BLUE SIDE" : "RED SIDE") + " (1-2-2-2-2-1)") : "Draft Complete — Commit Game to lock all 10 picks!";
     el("locked-cnt").textContent = String(fearlessLocked.size);
@@ -137,8 +151,9 @@
     const pool = el("champ-pool"); pool.replaceChildren();
     CHAMPS.forEach(c => {
       const locked = fearlessLocked.has(c.name), banned = draftBans.has(c.name), picked = curPickedNames.has(c.name);
+      const roleFilled = !banMode && activeRoles.has(c.role);
       const b = mk("button", "chip" + ((locked || banned) ? " locked" : "") + (picked ? " picked" : ""), (banned ? "[BAN] " : "") + c.role + " · " + c.name);
-      b.disabled = locked || picked || (banMode ? (!banned && draftBans.size >= 6) : (banned || !nextSide));
+      b.disabled = locked || picked || (banMode ? (!banned && draftBans.size >= 6) : (banned || !nextSide || roleFilled));
       b.addEventListener("click", () => {
         if (banMode) { if (draftBans.has(c.name)) draftBans.delete(c.name); else if (draftBans.size < 6) draftBans.add(c.name); renderDraft(); return; }
         const target = nextSide === "B" ? bluePicks : redPicks;
@@ -178,30 +193,49 @@
   }
 
   function calcMacro() {
+    const vals = ["wp", "ps", "wd", "ld", "td"].map(id => Number(el(id).value));
+    if (vals.some(v => !Number.isFinite(v))) {
+      el("macro-out").textContent = "Enter finite numeric values for all five macro parameters.";
+      return;
+    }
     const clamp01 = v => Math.max(0, Math.min(1, v));
-    const wp = clamp01(+el("wp").value), ps = clamp01(+el("ps").value);
-    const wd = +el("wd").value, ld = +el("ld").value, td = +el("td").value;
+    const wp = clamp01(vals[0]), ps = clamp01(vals[1]);
+    const wd = vals[2], ld = vals[3], td = vals[4];
     const evC = clamp01(ps * clamp01(wp + wd) + (1 - ps) * clamp01(wp + ld));
     const evT = clamp01(wp + td);
     const denom = clamp01(wp + wd) - clamp01(wp + ld);
-    const be = Math.abs(denom) > 1e-6 ? ((evT - clamp01(wp + ld)) / denom) : 0;
+    const be = Math.abs(denom) > 1e-6 ? ((evT - clamp01(wp + ld)) / denom) : NaN;
+    const beTxt = !Number.isFinite(be) || be < 0 || be > 1 ? "Never (Dominated)" : ((be * 100).toFixed(1) + "%");
     const call = evC >= evT ? "CONTEST OBJECTIVE" : "CROSS-MAP TRADE";
     el("macro-out").textContent = "Recommended Shotcall: " + call +
       " | EV(Contest) = " + (evC*100).toFixed(1) + "% | EV(Trade) = " + (evT*100).toFixed(1) +
-      "% | Break-even Smite Prob = " + (clamp01(be)*100).toFixed(1) + "%";
+      "% | Break-even Smite Prob = " + beTxt;
   }
 
-  document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === btn.dataset.panel));
-  }));
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  tabs.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      tabs.forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === btn.dataset.panel));
+    });
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); const n = tabs[(idx + 1) % tabs.length]; n.focus(); n.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); const p = tabs[(idx - 1 + tabs.length) % tabs.length]; p.focus(); p.click(); }
+    });
+  });
   el("team-sel").addEventListener("change", renderScouting);
   el("btn-dl-md").addEventListener("click", () => {
+    const slug = (el("team-sel").value || "team").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 48) || "team";
     const blob = new Blob([currentMd], { type: "text/markdown" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = el("team-sel").value + "_scouting_dossier.md"; a.click();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = slug + "_scouting_dossier.md"; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   el("grid-file").addEventListener("change", ev => {
-    const f = ev.target.files[0]; if (!f) return;
+    const f = ev.target.files[0];
+    ev.target.value = "";
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) { alert("GRID JSON file exceeds 10 MiB limit."); return; }
     const rd = new FileReader();
     rd.onload = () => {
       try {
@@ -217,14 +251,14 @@
     rd.readAsText(f);
   });
   el("btn-next-game").addEventListener("click", () => {
-    if (gameNum >= 5) return;
+    if (gameNum >= 5 || bluePicks.length + redPicks.length === 0) return;
     [...bluePicks, ...redPicks].forEach(c => fearlessLocked.add(c.name));
     gameNum += 1; bluePicks = []; redPicks = []; draftBans = new Set(); banMode = false; renderDraft();
   });
   el("btn-reset-series").addEventListener("click", () => {
     gameNum = 1; fearlessLocked = new Set(); bluePicks = []; redPicks = []; draftBans = new Set(); banMode = false; renderDraft();
   });
-  const bm = el("btn-ban-mode"); if (bm) bm.addEventListener("click", () => { banMode = !banMode; bm.textContent = banMode ? "Ban Mode: ON (" + draftBans.size + "/6)" : "Toggle Ban Mode"; renderDraft(); });
+  const bm = el("btn-ban-mode"); if (bm) bm.addEventListener("click", () => { banMode = !banMode; renderDraft(); });
   el("btn-macro").addEventListener("click", calcMacro);
 
   populateTeams(); renderDraft(); calcMacro();

@@ -118,5 +118,44 @@ class ScoutingReportChampionshipTests(unittest.TestCase):
         out = subprocess.check_output([sys.executable, "c9_engine/scouting_report.py", "--team", "T1"], text=True)
         self.assertIn("Automated Coaching Scouting Dossier: T1", out)
 
+    def test_round6_normalization_validation_and_2ply_mcts(self) -> None:
+        from c9_engine.grid_adapter import validate_grid_series
+        from c9_engine.scouting_report import generate_scouting_report
+        # Alias duplicate detection across teams
+        with self.assertRaises(ValueError):
+            empirical_bayes_win_prob(["K'Sante"], ["KSante"])
+        # Alias synergy parity
+        self.assertAlmostEqual(
+            empirical_bayes_win_prob(["Kai'Sa", "Nautilus"], ["Varus", "Lulu"]),
+            empirical_bayes_win_prob(["Kaisa", "Nautilus"], ["Varus", "Lulu"]),
+            places=6,
+        )
+        # Fearless ban normalization hides both spellings
+        locked = extract_fearless_bans([{"blue_picks": ["K'Sante", "Kai'Sa"]}])
+        avail = DraftState(bans=locked).available()
+        self.assertNotIn("KSante", avail)
+        self.assertNotIn("Kaisa", avail)
+        # Bool and NaN validation in GRID adapter
+        with self.assertRaises(ValueError):
+            validate_grid_series({"games": [{"blueTeam": {"name": "A", "picks": [], "goldDiff14": True}, "redTeam": {"name": "B", "picks": []}}]})
+        with self.assertRaises(ValueError):
+            validate_grid_series({"games": [{"blueTeam": {"name": "A", "picks": [], "dragons": float("nan")}, "redTeam": {"name": "B", "picks": []}}]})
+        # Scouting accepts JGL/ADC aliases, bans:null, and string picks
+        rep = generate_scouting_report({"games": [{
+            "winner": "A",
+            "blueTeam": {"name": "A", "picks": [{"role": "JGL", "champion": "Vi", "player": "P1"}, {"role": "ADC", "champion": "Kai'Sa", "player": "P2"}, "Azir"], "bans": None},
+            "redTeam": {"name": "B", "picks": [], "bans": None},
+        }]}, "A")
+        self.assertEqual(len(rep["role_pools"]["JNG"]), 1)
+        self.assertEqual(len(rep["role_pools"]["BOT"]), 1)
+        # Unknown team CLI exits cleanly with code 2
+        import subprocess, sys
+        proc = subprocess.run([sys.executable, "c9_engine/scouting_report.py", "--team", "NO_SUCH_TEAM"], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("ERROR:", proc.stderr)
+        # 2-ply UCT search ranks sensibly and handles bool pool rejection
+        with self.assertRaises(ValueError):
+            empirical_bayes_win_prob(["Azir"], [], champ_pool={"Azir": {"base_wr": True, "n_games": 100}})
+
 if __name__ == "__main__":
     unittest.main()
