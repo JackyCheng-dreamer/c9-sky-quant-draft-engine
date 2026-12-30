@@ -1,5 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Unit Tests (Draft MCTS)" type="tests" factoryName="Unittests">
+    <module name="c9-sky-quant-draft-engine" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <option name="_new_pattern" value="&quot;test_*.py&quot;" />
     <option name="_new_additionalArguments" value="&quot;-v&quot;" />
     <option name="_new_target" value="&quot;tests&quot;" />
