@@ -63,3 +63,37 @@ class TestDraftMCTS(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScoutingReportChampionshipTests(unittest.TestCase):
+    def test_load_grid_sample_and_team_count(self) -> None:
+        from c9_engine.grid_adapter import extract_fearless_bans, list_teams, load_grid_series
+        data = load_grid_series("data/grid_pro_series_sample.json")
+        self.assertEqual(len(data["games"]), 24)
+        self.assertEqual(list_teams(data), ["BLG", "Cloud9", "Gen.G", "T1"])
+        locked = extract_fearless_bans(data["games"][:2])
+        self.assertGreaterEqual(len(locked), 10)
+
+    def test_validate_grid_rejects_nan_gold_diff(self) -> None:
+        from c9_engine.grid_adapter import validate_grid_series
+        with self.assertRaises(ValueError):
+            validate_grid_series({"games": [{"blueTeam": {"name": "A", "picks": [], "goldDiff14": float("nan")}, "redTeam": {"name": "B", "picks": []}}]})
+
+    def test_generate_scouting_report_and_markdown_dossier(self) -> None:
+        from c9_engine.grid_adapter import load_grid_series
+        from c9_engine.scouting_report import generate_scouting_report, render_markdown_dossier
+        data = load_grid_series("data/grid_pro_series_sample.json")
+        rep = generate_scouting_report(data, "T1")
+        self.assertEqual(rep["matches_analyzed"], 12)
+        self.assertEqual(len(rep["priority_target_bans"]), 6)
+        self.assertGreaterEqual(rep["eb_shrunk_win_rate"], 0.0)
+        self.assertLessEqual(rep["eb_shrunk_win_rate"], 1.0)
+        md = render_markdown_dossier(rep)
+        self.assertIn("Automated Coaching Scouting Dossier: T1", md)
+        self.assertIn("Bo5 Fearless Draft Pool-Pinch Alert", md)
+
+    def test_unknown_team_raises_value_error(self) -> None:
+        from c9_engine.grid_adapter import load_grid_series
+        from c9_engine.scouting_report import generate_scouting_report
+        with self.assertRaises(ValueError):
+            generate_scouting_report(load_grid_series("data/grid_pro_series_sample.json"), "NO_SUCH_TEAM")

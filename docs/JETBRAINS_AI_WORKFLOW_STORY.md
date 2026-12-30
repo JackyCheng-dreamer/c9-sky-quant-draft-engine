@@ -1,9 +1,9 @@
 # Best AI-Powered Workflow Story — JetBrains PyCharm + Coding Agents
 
-## Toolchain Used
-- **IDE Configuration:** Pre-configured JetBrains PyCharm project under `.idea/` (`modules.xml`, `c9-sky-quant-draft-engine.iml`, and `.idea/runConfigurations/Run_Tests.xml` pointing to `$PROJECT_DIR$` with module binding).
-- **AI-Assisted Engineering Loop:**
-  1. **Hypothesis & Math Design:** Formulated Empirical-Bayes shrinkage log-odds (centering base win-rates around `0.50` with explicit sample-size shrinkage `n / (n + prior)`), LoL tournament `1-2-2-2-2-1` snake draft rollouts, and clamped `[0, 1]` objective EV equations.
-  2. **Adversarial Dual-Model Audit:** Independent cross-check caught impossible TOP+TOP synergy (`Rumble`+`Gnar`), unbalanced `5v3 -> 5v4` rollouts, `NaN` propagation, and hardcoded JS/Python drift — every finding was fixed and locked down by regression tests.
-  3. **JetBrains Verification:** One-click `Unit Tests (Draft MCTS)` run configuration in PyCharm confirms full parity alongside `c9_engine/grid_adapter.py` Fearless Draft series lockouts.
-- **Note:** Record a `<3-minute` walkthrough video inside PyCharm running `Run_Tests.xml` + demonstrating the live simulator before final Devpost submission (`Jan 12, 2027`).
+## Built for Cloud9 × JetBrains: Sky's The Limit (`$1,000` Bonus Category)
+1. **IDE-First Configuration (`.idea/`):** Ships two one-click PyCharm run configurations:
+   - `Unit Tests (Draft MCTS)` (`Run_Tests.xml`) — runs all 13 deterministic unit tests.
+   - `Generate Scouting Report (T1)` (`Generate_Scouting_Report.xml`) — parses `data/grid_pro_series_sample.json` and emits an executive Markdown coaching dossier.
+2. **Data-Driven Scouting Loop:** Designed `c9_engine/grid_adapter.py` + `c9_engine/scouting_report.py` to ingest official GRID Esports `SeriesState` match JSON exports, computing Empirical-Bayes shrunk champion win-rates, respect-ban threat scores, 2v2 Jungle-Mid / Bot-Sup synergy pairs, and Bo5 Fearless Draft pool-pinch risk alerts.
+3. **Adversarial Dual-Model Audit Loop:** Used parallel independent verification to eliminate TOP+TOP duplicate role artifacts, fix non-snake draft parity (`1-2-2-2-2-1`), enforce finite `[0, 1]` clamped EV math, and synchronize browser UI parity with Python (`zero .innerHTML XSS`).
+4. **Live War Room:** Open https://jackycheng-dreamer.github.io/c9-sky-quant-draft-engine/ to explore Automated Scouting, Bo5 Fearless Drafting, and Macro Objective Shotcalling side by side — upload any GRID JSON dump directly in the browser!

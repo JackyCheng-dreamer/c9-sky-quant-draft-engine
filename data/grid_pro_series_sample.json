@@ -1,0 +1,2046 @@
+{
+  "schemaVersion": "grid-series-state-compat/1.0",
+  "sourceNote": "Synthetic pro-archetype benchmark fixture formatted for GRID SeriesState ingestion. Upload any official GRID JSON match export in the War Room UI or CLI.",
+  "games": [
+    {
+      "gameId": "GRID_BENCH_001",
+      "seriesId": "SER_01",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 1827,
+      "winner": "Cloud9",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Gnar",
+          "Vi",
+          "Orianna"
+        ],
+        "goldDiff14": 1311,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Lee Sin"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Xayah"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Vi",
+          "Orianna",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1311,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_002",
+      "seriesId": "SER_01",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 1874,
+      "winner": "T1",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Lee Sin",
+          "Azir"
+        ],
+        "goldDiff14": -1108,
+        "dragons": 1,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Xin Zhao"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Xayah"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Sejuani",
+          "Azir",
+          "Varus"
+        ],
+        "goldDiff14": 1108,
+        "dragons": 3,
+        "barons": 1
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_003",
+      "seriesId": "SER_02",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 1921,
+      "winner": "T1",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "K'Sante",
+          "Sejuani",
+          "Azir"
+        ],
+        "goldDiff14": 1733,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Xin Zhao"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Syndra"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Lee Sin",
+          "Azir",
+          "Xayah"
+        ],
+        "goldDiff14": -1733,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_004",
+      "seriesId": "SER_02",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 1968,
+      "winner": "Cloud9",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Lee Sin",
+          "Azir"
+        ],
+        "goldDiff14": 1244,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Xin Zhao"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Xayah"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Sejuani",
+          "Azir",
+          "Varus"
+        ],
+        "goldDiff14": -1244,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_005",
+      "seriesId": "SER_03",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2015,
+      "winner": "Gen.G",
+      "firstBloodTeam": "Gen.G",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Syndra"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Nidalee",
+          "Azir"
+        ],
+        "goldDiff14": -1175,
+        "dragons": 1,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "Renekton"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Xin Zhao"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Alistar"
+          }
+        ],
+        "bans": [
+          "Vi",
+          "Orianna",
+          "Kai'Sa"
+        ],
+        "goldDiff14": 1175,
+        "dragons": 3,
+        "barons": 2
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_006",
+      "seriesId": "SER_03",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2062,
+      "winner": "Gen.G",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Vi",
+          "Orianna"
+        ],
+        "goldDiff14": 1666,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Lee Sin"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Syndra"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Nautilus"
+          }
+        ],
+        "bans": [
+          "Nidalee",
+          "Azir",
+          "Ezreal"
+        ],
+        "goldDiff14": -1666,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_007",
+      "seriesId": "SER_04",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2109,
+      "winner": "Cloud9",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Syndra"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Nidalee",
+          "Azir"
+        ],
+        "goldDiff14": 1177,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "Renekton"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Xin Zhao"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Alistar"
+          }
+        ],
+        "bans": [
+          "Vi",
+          "Orianna",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1177,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_008",
+      "seriesId": "SER_04",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2156,
+      "winner": "Gen.G",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Vi",
+          "Orianna"
+        ],
+        "goldDiff14": 1388,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Lee Sin"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Syndra"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Nautilus"
+          }
+        ],
+        "bans": [
+          "Nidalee",
+          "Azir",
+          "Ezreal"
+        ],
+        "goldDiff14": -1388,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_009",
+      "seriesId": "SER_05",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2203,
+      "winner": "Cloud9",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Renekton",
+          "Xin Zhao",
+          "Sylas"
+        ],
+        "goldDiff14": 1599,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Wukong"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Vi",
+          "Orianna",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1599,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_010",
+      "seriesId": "SER_05",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2250,
+      "winner": "BLG",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Wukong"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Vi",
+          "Orianna"
+        ],
+        "goldDiff14": 1110,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Xin Zhao",
+          "Sylas",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1110,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_011",
+      "seriesId": "SER_06",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2297,
+      "winner": "BLG",
+      "firstBloodTeam": "BLG",
+      "blueTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Renekton",
+          "Xin Zhao",
+          "Sylas"
+        ],
+        "goldDiff14": -1309,
+        "dragons": 1,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Wukong"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Vi",
+          "Orianna",
+          "Kai'Sa"
+        ],
+        "goldDiff14": 1309,
+        "dragons": 3,
+        "barons": 2
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_012",
+      "seriesId": "SER_06",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 1824,
+      "winner": "BLG",
+      "firstBloodTeam": "Cloud9",
+      "blueTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Wukong"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Vi",
+          "Orianna"
+        ],
+        "goldDiff14": 1532,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Cloud9",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Thanatos",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Blaber",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Loki",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Zven",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Vulcan",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Xin Zhao",
+          "Sylas",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1532,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_013",
+      "seriesId": "SER_07",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 1871,
+      "winner": "T1",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Nidalee",
+          "Azir"
+        ],
+        "goldDiff14": 1743,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Lee Sin",
+          "Azir",
+          "Xayah"
+        ],
+        "goldDiff14": -1743,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_014",
+      "seriesId": "SER_07",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 1918,
+      "winner": "Gen.G",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Lee Sin",
+          "Azir"
+        ],
+        "goldDiff14": 1254,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Nidalee",
+          "Azir",
+          "Ezreal"
+        ],
+        "goldDiff14": -1254,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_015",
+      "seriesId": "SER_08",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 1965,
+      "winner": "Gen.G",
+      "firstBloodTeam": "Gen.G",
+      "blueTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Nidalee",
+          "Azir"
+        ],
+        "goldDiff14": -1165,
+        "dragons": 1,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Lee Sin",
+          "Azir",
+          "Xayah"
+        ],
+        "goldDiff14": 1165,
+        "dragons": 3,
+        "barons": 2
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_016",
+      "seriesId": "SER_08",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2012,
+      "winner": "Gen.G",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Corki"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Lee Sin",
+          "Azir"
+        ],
+        "goldDiff14": 1676,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Nidalee",
+          "Azir",
+          "Ezreal"
+        ],
+        "goldDiff14": -1676,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_017",
+      "seriesId": "SER_09",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2059,
+      "winner": "T1",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Renekton",
+          "Xin Zhao",
+          "Sylas"
+        ],
+        "goldDiff14": 1187,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Wukong"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Lee Sin",
+          "Azir",
+          "Xayah"
+        ],
+        "goldDiff14": -1187,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_018",
+      "seriesId": "SER_09",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2106,
+      "winner": "T1",
+      "firstBloodTeam": "BLG",
+      "blueTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Lee Sin",
+          "Azir"
+        ],
+        "goldDiff14": -1232,
+        "dragons": 1,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Xin Zhao",
+          "Sylas",
+          "Kai'Sa"
+        ],
+        "goldDiff14": 1232,
+        "dragons": 3,
+        "barons": 1
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_019",
+      "seriesId": "SER_10",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2153,
+      "winner": "T1",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Renekton",
+          "Xin Zhao",
+          "Sylas"
+        ],
+        "goldDiff14": 1609,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Wukong"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Kai'Sa"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Lee Sin",
+          "Azir",
+          "Xayah"
+        ],
+        "goldDiff14": -1609,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_020",
+      "seriesId": "SER_10",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2200,
+      "winner": "BLG",
+      "firstBloodTeam": "T1",
+      "blueTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Rumble",
+          "Lee Sin",
+          "Azir"
+        ],
+        "goldDiff14": 1120,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "T1",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Doran",
+            "champion": "Gnar"
+          },
+          {
+            "role": "JNG",
+            "player": "Oner",
+            "champion": "Sejuani"
+          },
+          {
+            "role": "MID",
+            "player": "Faker",
+            "champion": "Orianna"
+          },
+          {
+            "role": "BOT",
+            "player": "Gumayusi",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Keria",
+            "champion": "Renata Glasc"
+          }
+        ],
+        "bans": [
+          "Xin Zhao",
+          "Sylas",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1120,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_021",
+      "seriesId": "SER_11",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 2247,
+      "winner": "Gen.G",
+      "firstBloodTeam": "Gen.G",
+      "blueTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Nidalee"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Renekton",
+          "Xin Zhao",
+          "Sylas"
+        ],
+        "goldDiff14": 1331,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Xayah"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Sejuani",
+          "Corki",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1331,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_022",
+      "seriesId": "SER_11",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 2294,
+      "winner": "BLG",
+      "firstBloodTeam": "Gen.G",
+      "blueTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "K'Sante",
+          "Sejuani",
+          "Corki"
+        ],
+        "goldDiff14": 1542,
+        "dragons": 3,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Nidalee"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Xin Zhao",
+          "Sylas",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1542,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_023",
+      "seriesId": "SER_12",
+      "gameNumber": 1,
+      "patch": "16.2",
+      "durationSec": 1821,
+      "winner": "Gen.G",
+      "firstBloodTeam": "Gen.G",
+      "blueTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "K'Sante"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Nidalee"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Renekton",
+          "Xin Zhao",
+          "Sylas"
+        ],
+        "goldDiff14": 1753,
+        "dragons": 3,
+        "barons": 2
+      },
+      "redTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Xayah"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "Sejuani",
+          "Corki",
+          "Kai'Sa"
+        ],
+        "goldDiff14": -1753,
+        "dragons": 1,
+        "barons": 0
+      }
+    },
+    {
+      "gameId": "GRID_BENCH_024",
+      "seriesId": "SER_12",
+      "gameNumber": 2,
+      "patch": "16.2",
+      "durationSec": 1868,
+      "winner": "Gen.G",
+      "firstBloodTeam": "BLG",
+      "blueTeam": {
+        "name": "BLG",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Bin",
+            "champion": "Jax"
+          },
+          {
+            "role": "JNG",
+            "player": "Wei",
+            "champion": "Vi"
+          },
+          {
+            "role": "MID",
+            "player": "Knight",
+            "champion": "Ahri"
+          },
+          {
+            "role": "BOT",
+            "player": "Elk",
+            "champion": "Ezreal"
+          },
+          {
+            "role": "SUP",
+            "player": "ON",
+            "champion": "Rakan"
+          }
+        ],
+        "bans": [
+          "K'Sante",
+          "Sejuani",
+          "Corki"
+        ],
+        "goldDiff14": -1366,
+        "dragons": 1,
+        "barons": 1
+      },
+      "redTeam": {
+        "name": "Gen.G",
+        "picks": [
+          {
+            "role": "TOP",
+            "player": "Kiin",
+            "champion": "Rumble"
+          },
+          {
+            "role": "JNG",
+            "player": "Canyon",
+            "champion": "Nidalee"
+          },
+          {
+            "role": "MID",
+            "player": "Chovy",
+            "champion": "Azir"
+          },
+          {
+            "role": "BOT",
+            "player": "Ruler",
+            "champion": "Varus"
+          },
+          {
+            "role": "SUP",
+            "player": "Duro",
+            "champion": "Rell"
+          }
+        ],
+        "bans": [
+          "Xin Zhao",
+          "Sylas",
+          "Kai'Sa"
+        ],
+        "goldDiff14": 1366,
+        "dragons": 3,
+        "barons": 1
+      }
+    }
+  ]
+}

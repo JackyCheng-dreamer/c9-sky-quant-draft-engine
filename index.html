@@ -1,39 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>C9 Sky Quant Draft Engine · Cloud9 × JetBrains</title>
-<style>
-  body { margin:0; font-family:-apple-system,Segoe UI,Roboto,sans-serif; background:#060c18; color:#eef2ff; }
-  .wrap { max-width:980px; margin:0 auto; padding:26px 20px; }
-  h1 { margin:0; color:#38bdf8; } .sub { color:#94a3b8; font-size:13px; margin:6px 0 20px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media(max-width:760px){ .grid{ grid-template-columns:1fr; } }
-  .card { background:#0f172a; border:1px solid #253352; border-radius:12px; padding:16px; }
-  label { display:block; font-size:12px; color:#94a3b8; margin:8px 0 4px; font-weight:600; }
-  input, select { width:100%; box-sizing:border-box; padding:8px; background:#070d1a; color:#fff; border:1px solid #304264; border-radius:8px; }
-  button { margin-top:12px; padding:9px 14px; border:none; border-radius:8px; background:#0284c7; color:#fff; font-weight:700; cursor:pointer; }
-  .row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed #1f2b45; font-size:13px; }
-</style></head>
-<body><div class="wrap">
-  <h1>C9 Sky Quant Draft Engine</h1>
-  <div class="sub">Category 2: League of Legends Macro &amp; Draft Systems · Built with JetBrains PyCharm/WebStorm workflow (`.idea/` included) · Synthetic demo matchup matrix (GRID-ready adapter)</div>
-  <div class="grid">
-    <div class="card">
-      <h3>Macro Objective EV Calculator</h3>
-      <label>Current Win Prob (0-1)</label><input id="wp" type="number" step="0.01" value="0.52"/>
-      <label>Smite / Teamfight Contest Win Prob</label><input id="ps" type="number" step="0.01" value="0.45"/>
-      <label>Win Δ if Objective Secured</label><input id="wd" type="number" step="0.01" value="0.14"/>
-      <label>Win Δ if Wipe / Lost</label><input id="ld" type="number" step="0.01" value="-0.18"/>
-      <label>Win Δ of Cross-Map Tower / Wave Trade</label><input id="td" type="number" step="0.01" value="0.04"/>
-      <button onclick="calcMacro()">Compute Optimal Shotcall</button>
-      <div id="macroOut" style="margin-top:12px;font-weight:700;font-size:18px;"></div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>C9 Sky Quant — Automated Scouting &amp; Bo5 Fearless War Room</title>
+  <style>
+    :root { --bg:#060a14; --card:#0f172a; --line:#1e293b; --fg:#f1f5f9; --muted:#94a3b8; --blue:#38bdf8; --purple:#a78bfa; --green:#10b981; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:radial-gradient(circle at 15% 0%,#0f2744 0%,#060a14 55%); color:var(--fg); min-height:100vh; padding:20px; }
+    .wrap { max-width:1240px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:25px; letter-spacing:-.02em; }
+    .badge { padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; border:1px solid rgba(56,189,248,.4); color:var(--blue); background:rgba(56,189,248,.1); }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .tab { border:1px solid var(--line); background:var(--card); color:var(--fg); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600; font-size:14px; }
+    .tab[aria-selected="true"] { border-color:var(--blue); background:rgba(56,189,248,.14); color:var(--blue); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid2 { display:grid; grid-template-columns:1.15fr .85fr; gap:14px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    @media(max-width:860px){ .grid2,.grid4{ grid-template-columns:1fr; } }
+    .card { background:rgba(15,23,42,.92); border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .kpi { background:#08101f; border:1px solid var(--line); border-radius:11px; padding:12px; }
+    .kpi .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; }
+    .kpi .val { font-size:22px; font-weight:800; margin-top:4px; }
+    .row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #1e293b; font-size:13px; gap:8px; }
+    .pill { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+    .pill.high { background:rgba(239,68,68,.16); color:#fca5a5; border:1px solid #ef4444; }
+    .pill.med { background:rgba(245,158,11,.16); color:#fde68a; border:1px solid #f59e0b; }
+    .pill.low { background:rgba(16,185,129,.16); color:#a7f3d0; border:1px solid #10b981; }
+    select, input { background:#070d1a; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 10px; font-size:13px; }
+    button.act { background:linear-gradient(135deg,#0284c7,#7c3aed); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; }
+    button.sec { background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 12px; font-weight:600; cursor:pointer; }
+    .pool-grid { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .chip { background:#0b152a; border:1px solid #334155; color:#e2e8f0; padding:6px 10px; border-radius:8px; font-size:12px; cursor:pointer; }
+    .chip.locked { opacity:.35; text-decoration:line-through; cursor:not-allowed; border-color:#ef4444; }
+    .chip.picked { border-color:var(--green); background:rgba(16,185,129,.16); }
+    pre { background:#050811; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:12px; color:#bae6fd; overflow:auto; max-height:240px; }
+    footer { margin-top:16px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    a { color:var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>C9 Sky Quant — Automated Scouting &amp; Bo5 Fearless War Room</h1>
+        <div style="color:var(--muted);font-size:13px;margin-top:3px;">Cloud9 × JetBrains Category 2 · GRID SeriesState Ingestion · Empirical-Bayes 1-2-2-2-2-1 Draft Optimizer · Zero innerHTML XSS</div>
+      </div>
+      <span class="badge">Cloud9 × JetBrains · Apache-2.0</span>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="War Room Views">
+      <button class="tab" role="tab" id="t-scout" aria-selected="true" data-panel="p-scout">1. Automated GRID Scouting Report</button>
+      <button class="tab" role="tab" id="t-draft" aria-selected="false" data-panel="p-draft">2. Bo5 Fearless Draft Board</button>
+      <button class="tab" role="tab" id="t-macro" aria-selected="false" data-panel="p-macro">3. Macro Objective Shotcaller</button>
     </div>
-    <div class="card">
-      <h3>Draft Synergy Recommendations (Blue Side)</h3>
-      <div id="draftOut"></div>
-      <div style="font-size:11.5px;color:#64748b;margin-top:10px;">Run full Python MCTS optimizer via: <code>python3 -m unittest discover -s tests -v</code></div>
-    </div>
+
+    <section class="panel active" id="p-scout" role="tabpanel" aria-labelledby="t-scout">
+      <div class="card" style="margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <label for="team-sel" style="font-size:13px;font-weight:700;">Opponent:</label>
+          <select id="team-sel"></select>
+          <button class="act" id="btn-dl-md">Download Markdown Dossier</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">
+          Upload official GRID JSON: <input id="grid-file" type="file" accept=".json" />
+        </div>
+      </div>
+      <div class="grid4" id="scout-kpis"></div>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Priority Target Bans (Phase 1 Threat Score)</h3>
+          <div id="ban-list"></div>
+          <h3 style="margin:16px 0 8px;">2v2 Synergy Pairs (Jungle-Mid &amp; Bot-Sup)</h3>
+          <div id="synergy-list"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Bo5 Fearless Pool-Pinch Alert (Game 5 Projection)</h3>
+          <div id="pinch-list"></div>
+          <h3 style="margin:16px 0 8px;">Generated Coach Dossier (Markdown)</h3>
+          <pre id="md-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-draft" role="tabpanel" aria-labelledby="t-draft">
+      <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
+        <div>
+          <strong id="game-label">Game 1 of 5 (Bo5 Fearless Draft)</strong>
+          <div style="font-size:12px;color:var(--muted);" id="turn-label">Exact Pro 1-2-2-2-2-1 Sequence · Click champions to lock into current pick slot</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="act" id="btn-next-game">Commit Game &amp; Lock Fearless →</button>
+          <button class="sec" id="btn-reset-series">Reset Bo5 Series</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Current Draft Board (Blue vs Red)</h3>
+          <div class="grid2" style="gap:10px;">
+            <div><strong style="color:var(--blue);">BLUE SIDE</strong><div id="blue-picks"></div></div>
+            <div><strong style="color:var(--red);">RED SIDE</strong><div id="red-picks"></div></div>
+          </div>
+          <h3 style="margin:14px 0 6px;">Available Champion Pool (<span id="locked-cnt">0</span> Fearless-Locked)</h3>
+          <div class="pool-grid" id="champ-pool"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Top-5 Empirical-Bayes Recommendations</h3>
+          <div id="rec-list"></div>
+          <h3 style="margin:14px 0 6px;">Composition Win-Probability &amp; Balance</h3>
+          <div id="draft-eval"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-macro" role="tabpanel" aria-labelledby="t-macro">
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Baron / Dragon Soul Contest vs Cross-Map Trade</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div><label>Base Win Prob [0-1]</label><br/><input id="wp" type="number" step="0.01" value="0.52" style="width:100%;" /></div>
+            <div><label>Smite / Fight Win Prob</label><br/><input id="ps" type="number" step="0.01" value="0.45" style="width:100%;" /></div>
+            <div><label>Win Δ if Secured</label><br/><input id="wd" type="number" step="0.01" value="0.14" style="width:100%;" /></div>
+            <div><label>Win Δ if Lost / Wiped</label><br/><input id="ld" type="number" step="0.01" value="-0.18" style="width:100%;" /></div>
+            <div><label>Win Δ Cross-Map Trade</label><br/><input id="td" type="number" step="0.01" value="0.04" style="width:100%;" /></div>
+          </div>
+          <div style="margin-top:12px;"><button class="act" id="btn-macro">Compute Optimal Shotcall</button></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;">Clamped [0, 1] EV Shotcall Output</h3>
+          <div id="macro-out" style="font-size:16px;line-height:1.6;"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built by Jacky Cheng (HKU Graduate) · Bundled 24-game fixture formatted for GRID SeriesState schema; upload any official GRID JSON above.</span>
+      <a href="https://github.com/JackyCheng-dreamer/c9-sky-quant-draft-engine">View Source, PyCharm .idea/ &amp; Unit Tests →</a>
+    </footer>
   </div>
-</div>
 <script src="./web/draft_simulator.js"></script>
-</body></html>
+</body>
+</html>

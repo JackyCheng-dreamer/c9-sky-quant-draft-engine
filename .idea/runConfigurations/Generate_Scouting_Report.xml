@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Generate Scouting Report (T1)" type="PythonConfigurationType" factoryName="Python">
+    <module name="c9-sky-quant-draft-engine" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/c9_engine/scouting_report.py" />
+    <option name="PARAMETERS" value="--input data/grid_pro_series_sample.json --team T1" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>
