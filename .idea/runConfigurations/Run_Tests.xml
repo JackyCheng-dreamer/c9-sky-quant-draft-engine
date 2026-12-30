@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Unit Tests (Draft MCTS)" type="tests" factoryName="Unittests">
+    <option name="_new_pattern" value="&quot;test_*.py&quot;" />
+    <option name="_new_additionalArguments" value="&quot;-v&quot;" />
+    <option name="_new_target" value="&quot;tests&quot;" />
+    <option name="_new_targetType" value="&quot;PATH&quot;" />
+  </configuration>
+</component>

@@ -1,0 +1,2 @@
+# Best AI-Powered Workflow Story — JetBrains × Coding Agents
+This project pairs JetBrains IDE project structures (`.idea/runConfigurations/Run_Tests.xml`) with autonomous coding-agent verification loops (`Empirical-Bayes` log-odds shrinkage, seeded MCTS rollouts, and instant unittest execution). All draft EV formulas are independently cross-checked by parallel reasoning and verification agents before every push.
